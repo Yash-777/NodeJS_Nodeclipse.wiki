@@ -9,6 +9,65 @@ The JavaScript Array object is a global object that is used in the construction 
 
 ![](https://i.stack.imgur.com/nChy7.png)
 
+ * No of ways to empty an Array
+ * Sorting
+ * Merge two sorted arrays into single array
+ * Common Elements from Both Arrays
+
+
+-----
+
+#### No of ways to empty an Array Using JavaScript
+
+*To Empty a Current memory location of an array use: `'myArray.length = 0'` or `'myArray.pop() UN-till its length is 0'`*
+
+ - **length**: You can set the length property to truncate an array at any time. When you extend an array by changing its length property, the number of actual elements increases.
+ - **pop**: The pop method removes the **last** element from an array and returns that returns the removed value.
+ - **shift** : The shift method removes the element at the **zeroeth index** and shifts the values at consecutive indexes down, then returns the removed value.
+
+[Example](http://stackoverflow.com/a/37134649/5081877):
+
+```javascript
+var mainArr = new Array();
+mainArr = ['1', '2', '3', '4'];
+
+var refArr = mainArr;
+console.log('Current', mainArr, 'Refered', refArr);
+
+refArr.length = 3;
+console.log('Length: ~ Current', mainArr, 'Refered', refArr);
+
+mainArr.push('0');
+console.log('Push to the End of Current Array Memory Location \n~ Current', mainArr, 'Refered', refArr);
+
+mainArr.poptill_length(0);
+console.log('Empty Array \n~ Current', mainArr, 'Refered', refArr);
+
+Array.prototype.poptill_length = function (e) {
+  while (this.length) {
+	if( this.length == e ) break;
+	
+	console.log('removed last element:', this.pop());
+  }
+};
+```
+
+* Use **`slice()`** : when you want to clone an array from given array with new memory address, So that any modification on cloneArr will not affect to an actual array.
+
+Empty Array with new Memory address use : slice(0, 0)
+```javascript
+var cloneArr = mainArr.slice(0, 3); 
+console.log('Main', mainArr, '\tCloned', cloneArr);
+
+cloneArr.length = 0; // Clears current memory location of an array.
+console.log('Main', mainArr, '\tCloned', cloneArr);
+```
+
+**To assigning new empty array `[]` with a new memory location.**
+```javascript
+mainArr = []; // a new empty array is addressed to mainArr.
+```
+
 -----
 
 ##### Sorting
@@ -76,57 +135,6 @@ console.log('Sorted Array : ', JSON.stringify(mergeSort(unsortedArray)) );
 // Sorted Array :  [3,9,10,27,38,43,82]
 ```
 
------
-
-#### No of ways to empty an Array Using JavaScript
-
-* To Empty a Current memory location of an array use: `'myArray.length = 0'` or `'myArray.pop() UN-till its length is 0'`
-
- - **`length`** : Pops till length of an array is of Specified Size.
- - **`pop()`**  : The pop method removes the last element from a current memory address of an array.
-
-[Example](http://stackoverflow.com/a/37134649/5081877):
-
-```javascript
-var mainArr = new Array();
-mainArr = ['1', '2', '3', '4'];
-
-var refArr = mainArr;
-console.log('Current', mainArr, 'Refered', refArr);
-
-refArr.length = 3;
-console.log('Length: ~ Current', mainArr, 'Refered', refArr);
-
-mainArr.push('0');
-console.log('Push to the End of Current Array Memory Location \n~ Current', mainArr, 'Refered', refArr);
-
-mainArr.poptill_length(0);
-console.log('Empty Array \n~ Current', mainArr, 'Refered', refArr);
-
-Array.prototype.poptill_length = function (e) {
-  while (this.length) {
-	if( this.length == e ) break;
-	
-	console.log('removed last element:', this.pop());
-  }
-};
-```
-
-* Use **`slice()`** : when you want to clone an array from given array with new memory address, So that any modification on cloneArr will not affect to an actual array.
-
-Empty Array with new Memory address use : slice(0, 0)
-```javascript
-var cloneArr = mainArr.slice(0, 3); 
-console.log('Main', mainArr, '\tCloned', cloneArr);
-
-cloneArr.length = 0; // Clears current memory location of an array.
-console.log('Main', mainArr, '\tCloned', cloneArr);
-```
-
-**To assigning new empty array `[]` with a new memory location.**
-```javascript
-mainArr = []; // a new empty array is addressed to mainArr.
-```
 -----
 
 #### Merge two sorted arrays into single array
